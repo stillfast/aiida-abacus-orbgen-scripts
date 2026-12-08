@@ -46,7 +46,8 @@ def main() -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--from-csv", default=str(DATA / "tsw_vs_pw.csv"),
                     help="the point table; default is the shipped data/tsw_vs_pw.csv")
-    ap.add_argument("--out", default="tsw_vs_pw.png")
+    ap.add_argument("--out", default="tsw_vs_pw",
+                    help="output stem; writes <stem>.png, <stem>.pdf and <stem>.svg")
     args = ap.parse_args()
 
     rows = read(Path(args.from_csv))
@@ -85,9 +86,13 @@ def main() -> int:
     ax.grid(alpha=0.25)
 
     fig.tight_layout()
-    out = HERE / args.out
-    fig.savefig(out)
-    print(f"wrote {out}")
+    out = Path(args.out)
+    if out.suffix:
+        out = out.with_suffix("")
+    out = out if out.is_absolute() else HERE / out
+    for suffix in ("png", "pdf", "svg"):
+        fig.savefig(f"{out}.{suffix}")
+        print(f"wrote {out}.{suffix}")
 
     print(f"\n{'ecutjy':>7}{'r_cut':>7}{'2.10':>9}{'2.40':>9}{'2.80':>9}"
           f"{'monomer':>9}{'mean4':>9}{'kcal/at':>9}")
