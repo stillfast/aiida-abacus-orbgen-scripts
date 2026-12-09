@@ -76,7 +76,7 @@ def main() -> int:
     ax.axhline(KCAL, color="0.25", ls="--", lw=1.1)
     ax.annotate(r"1 kcal/mol = 43.4 meV/atom", xy=(8.7, KCAL), xytext=(0, 5),
                 textcoords="offset points", fontsize=9, color="0.15")
-    ax.set_xlabel(r"$r_{\rm cut}$  (a.u.)")
+    ax.set_xlabel(r"$r_{\rm cut}$  (bohr)")
     ax.set_ylabel(r"$|E_{\rm TSW} - E_{\rm PW}|$  (meV/atom)")
     ax.set_xticks([9, 10, 11, 12])
     # headroom above the data so the legend does not sit on the top-most curve
